@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus - College Portal</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        min-height: 100vh;
+      }
+
+      /* Navbar Styles */
+      table[width="100%"] {
+        background: linear-gradient(90deg, #2d2d2d 0%, #3a3a3a 100%);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        height: 100px;
+        position: sticky;
+        top: 0;
+        border: none !important;
+        border-spacing: 0;
+        z-index: 1000;
+      }
+
+      table[width="100%"] td {
+        vertical-align: middle;
+        padding: 0 35px;
+        border: none !important;
+      }
+
+      table[width="100%"] h3 {
+        font-size: 36px;
+        color: #ffffff;
+        letter-spacing: 2.5px;
+        font-weight: 700;
+        text-shadow: none;
+        margin: 0 !important;
+      }
+
+      table[width="100%"] a {
+        transition:
+          color 0.3s,
+          border-bottom 0.3s,
+          transform 0.3s;
+        font-weight: 600;
+        font-size: 16px;
+        display: inline-block;
+        line-height: 100px;
+        position: relative;
+        padding: 0 15px;
+        margin: 0 8px;
+        color: #e0e0e0;
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      table[width="100%"] a:hover {
+        color: #00f0ff;
+        text-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
+        transform: translateY(-3px);
+      }
+
+      table[width="100%"] a::after {
+        content: "";
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #00d4ff 0%, #00f0ff 100%);
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+      }
+
+      table[width="100%"] a:hover::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 10px;
+      }
+
+      .hamburger span {
+        width: 28px;
+        height: 3px;
+        background: #ffffff;
+        margin: 5px 0;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(10px, 10px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* Content Styles */
+      .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 60px auto;
+      }
+
+      h1 {
+        color: #2d2d2d;
+        font-size: 48px;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .intro-text {
+        color: #666666;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 40px;
+      }
+
+      .facilities-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .facility-card {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .facility-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .facility-icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+      }
+
+      .facility-card h3 {
+        color: #3a3a3a;
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+
+      .facility-card p {
+        color: #555555;
+        line-height: 1.7;
+        font-size: 15px;
+      }
+
+      .amenities {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .amenities h2 {
+        color: #3a3a3a;
+        font-size: 28px;
+        margin-bottom: 25px;
+        border-bottom: 3px solid #e0e0e0;
+        padding-bottom: 10px;
+      }
+
+      .amenities-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .amenity-item {
+        padding: 15px;
+        background: #fafafa;
+        border-radius: 10px;
+        border-left: 4px solid #5a5a5a;
+      }
+
+      .amenity-item strong {
+        color: #3a3a3a;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .amenity-item span {
+        color: #666666;
+        font-size: 14px;
+      }
+
+      footer {
+        background: linear-gradient(90deg, #2d2d2d 0%, #3a3a3a 100%);
+        color: #e0e0e0;
+        text-align: center;
+        padding: 30px;
+        margin-top: 60px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 32px;
+        }
+
+        .facilities-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .amenities-list {
+          grid-template-columns: 1fr;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          position: absolute;
+          top: 100px;
+          left: 0;
+          right: 0;
+          background: #2d2d2d;
+          display: none;
+          gap: 0;
+          border-top: 1px solid #444;
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        table[width="100%"] a {
+          line-height: 50px;
+          padding: 0 20px;
+          font-size: 14px;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <table width="100%">
+      <tr>
+        <td><h3>College Portal</h3></td>
+        <td style="text-align: right">
+          <button class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="nav-links">
+            <a href="index.html">Registration</a>
+            <a href="about.html">About</a>
+            <a href="courses.html">Courses</a>
+            <a href="campus.html">Campus</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="academics.html">Academics</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Main Content -->
+    <div class="container">
+      <h1>Our Campus</h1>
+      <p class="intro-text">
+        Explore our modern campus facilities designed to provide an excellent
+        learning environment and support student success and well-being.
+      </p>
+
+      <div class="facilities-grid">
+        <div class="facility-card">
+          <div class="facility-icon">📚</div>
+          <h3>Central Library</h3>
+          <p>
+            A comprehensive library housing over 500,000 books, digital
+            resources, and study spaces. Access to national and international
+            journals and databases.
+          </p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">🔬</div>
+          <h3>Advanced Laboratories</h3>
+          <p>
+            State-of-the-art science and engineering labs equipped with modern
+            instruments for practical learning and research activities.
+          </p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">💻</div>
+          <h3>Computer Centers</h3>
+          <p>
+            Multiple IT labs with high-speed internet and latest software. Open
+            24/7 for student access and programming projects.
+          </p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">🏫</div>
+          <h3>Academic Blocks</h3>
+          <p>
+            Spacious and well-ventilated classrooms equipped with multimedia
+            projection systems and modern teaching aids.
+          </p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">🏃</div>
+          <h3>Sports Complex</h3>
+          <p>
+            Complete sports facilities including indoor gymnasium, swimming
+            pool, cricket field, basketball courts, and fitness center.
+          </p>
+        </div>
+
+        <div class="facility-card">
+          <div class="facility-icon">🏥</div>
+          <h3>Medical Center</h3>
+          <p>
+            On-campus medical facilities with qualified doctors and nurses for
+            emergency care and student health management.
+          </p>
+        </div>
+      </div>
+
+      <div class="amenities">
+        <h2>Campus Amenities</h2>
+        <div class="amenities-list">
+          <div class="amenity-item">
+            <strong>Hostel Facilities</strong>
+            <span
+              >Comfortable on-campus accommodation with all modern
+              amenities</span
+            >
+          </div>
+          <div class="amenity-item">
+            <strong>Cafeteria</strong>
+            <span
+              >Multi-cuisine food court with hygienic and nutritious
+              options</span
+            >
+          </div>
+          <div class="amenity-item">
+            <strong>Wi-Fi Campus</strong>
+            <span
+              >High-speed internet connectivity across all campus areas</span
+            >
+          </div>
+          <div class="amenity-item">
+            <strong>Auditorium</strong>
+            <span
+              >Large capacity hall for seminars, conferences, and cultural
+              events</span
+            >
+          </div>
+          <div class="amenity-item">
+            <strong>Student Center</strong>
+            <span
+              >Space for clubs, societies, and extracurricular activities</span
+            >
+          </div>
+          <div class="amenity-item">
+            <strong>Parking</strong>
+            <span
+              >Dedicated parking areas for students, faculty, and visitors</span
+            >
+          </div>
+          <div class="amenity-item">
+            <strong>Transportation</strong>
+            <span>Campus shuttle service and bus connectivity to city</span>
+          </div>
+          <div class="amenity-item">
+            <strong>Security</strong>
+            <span
+              >24/7 CCTV monitoring and professional security personnel</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        &copy; 2026 College Portal. All rights reserved. | Contact:
+        info@college.edu
+      </p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      }
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.querySelector(".hamburger").classList.remove("active");
+          document.querySelector(".nav-links").classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>

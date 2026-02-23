@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses - College Portal</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        min-height: 100vh;
+      }
+
+      /* Navbar Styles */
+      table[width="100%"] {
+        background: linear-gradient(90deg, #2d2d2d 0%, #3a3a3a 100%);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        height: 100px;
+        position: sticky;
+        top: 0;
+        border: none !important;
+        border-spacing: 0;
+        z-index: 1000;
+      }
+
+      table[width="100%"] td {
+        vertical-align: middle;
+        padding: 0 35px;
+        border: none !important;
+      }
+
+      table[width="100%"] h3 {
+        font-size: 36px;
+        color: #ffffff;
+        letter-spacing: 2.5px;
+        font-weight: 700;
+        text-shadow: none;
+        margin: 0 !important;
+      }
+
+      table[width="100%"] a {
+        transition:
+          color 0.3s,
+          border-bottom 0.3s,
+          transform 0.3s;
+        font-weight: 600;
+        font-size: 16px;
+        display: inline-block;
+        line-height: 100px;
+        position: relative;
+        padding: 0 15px;
+        margin: 0 8px;
+        color: #e0e0e0;
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      table[width="100%"] a:hover {
+        color: #00f0ff;
+        text-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
+        transform: translateY(-3px);
+      }
+
+      table[width="100%"] a::after {
+        content: "";
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #00d4ff 0%, #00f0ff 100%);
+        transform: translateX(-50%);
+        transition: width 0.3s ease;
+      }
+
+      table[width="100%"] a:hover::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 10px;
+      }
+
+      .hamburger span {
+        width: 28px;
+        height: 3px;
+        background: #ffffff;
+        margin: 5px 0;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(10px, 10px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* Content Styles */
+      .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 60px auto;
+      }
+
+      h1 {
+        color: #2d2d2d;
+        font-size: 48px;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .intro-text {
+        color: #666666;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 40px;
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .course-card {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 5px solid #5a5a5a;
+      }
+
+      .course-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .course-card h3 {
+        color: #3a3a3a;
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+
+      .course-duration {
+        color: #888888;
+        font-size: 13px;
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      .course-card p {
+        color: #555555;
+        line-height: 1.7;
+        font-size: 15px;
+        margin-bottom: 15px;
+      }
+
+      .course-highlights {
+        background: #fafafa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+
+      .course-highlights strong {
+        color: #3a3a3a;
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .course-highlights ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .course-highlights li {
+        color: #666666;
+        font-size: 13px;
+        padding: 5px 0;
+        padding-left: 20px;
+        position: relative;
+      }
+
+      .course-highlights li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #5a5a5a;
+        font-weight: bold;
+      }
+
+      footer {
+        background: linear-gradient(90deg, #2d2d2d 0%, #3a3a3a 100%);
+        color: #e0e0e0;
+        text-align: center;
+        padding: 30px;
+        margin-top: 60px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 32px;
+        }
+
+        .courses-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .course-card {
+          padding: 20px;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          position: absolute;
+          top: 100px;
+          left: 0;
+          right: 0;
+          background: #2d2d2d;
+          display: none;
+          gap: 0;
+          border-top: 1px solid #444;
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        table[width="100%"] a {
+          line-height: 50px;
+          padding: 0 20px;
+          font-size: 14px;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <table width="100%">
+      <tr>
+        <td><h3>College Portal</h3></td>
+        <td style="text-align: right">
+          <button class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="nav-links">
+            <a href="index.html">Registration</a>
+            <a href="about.html">About</a>
+            <a href="courses.html">Courses</a>
+            <a href="campus.html">Campus</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="academics.html">Academics</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Main Content -->
+    <div class="container">
+      <h1>Our Academic Programs</h1>
+      <p class="intro-text">
+        Explore our diverse range of undergraduate and postgraduate programs
+        designed to meet industry demands and foster intellectual excellence.
+      </p>
+
+      <div class="courses-grid">
+        <div class="course-card">
+          <h3>Computer Science</h3>
+          <div class="course-duration">4 Years | Bachelor's Degree</div>
+          <p>
+            Master the fundamentals of programming, algorithms, and software
+            engineering. Learn cutting-edge technologies and develop skills for
+            a career in tech.
+          </p>
+          <div class="course-highlights">
+            <strong>Key Subjects:</strong>
+            <ul>
+              <li>Data Structures & Algorithms</li>
+              <li>Web Development</li>
+              <li>Artificial Intelligence</li>
+              <li>Database Management</li>
+              <li>Cloud Computing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <h3>Business Administration</h3>
+          <div class="course-duration">4 Years | Bachelor's Degree</div>
+          <p>
+            Develop leadership and management skills. Learn business strategy,
+            finance, and entrepreneurship to succeed in corporate and startup
+            environments.
+          </p>
+          <div class="course-highlights">
+            <strong>Key Subjects:</strong>
+            <ul>
+              <li>Financial Management</li>
+              <li>Marketing Strategy</li>
+              <li>Organizational Behavior</li>
+              <li>Business Analytics</li>
+              <li>Entrepreneurship</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <h3>Engineering</h3>
+          <div class="course-duration">4 Years | Bachelor's Degree</div>
+          <p>
+            Gain expertise in civil, mechanical, electrical, or software
+            engineering. Apply theoretical knowledge to solve real-world
+            engineering challenges.
+          </p>
+          <div class="course-highlights">
+            <strong>Key Subjects:</strong>
+            <ul>
+              <li>Structural Analysis</li>
+              <li>Thermodynamics</li>
+              <li>Circuit Design</li>
+              <li>Project Management</li>
+              <li>CAD & Simulation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <h3>Life Sciences</h3>
+          <div class="course-duration">4 Years | Bachelor's Degree</div>
+          <p>
+            Study biology, biotechnology, and environmental science. Prepare for
+            careers in healthcare, research, and environmental conservation.
+          </p>
+          <div class="course-highlights">
+            <strong>Key Subjects:</strong>
+            <ul>
+              <li>Molecular Biology</li>
+              <li>Microbiology</li>
+              <li>Genetics & Evolution</li>
+              <li>Biochemistry</li>
+              <li>Ecology</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <h3>Arts & Humanities</h3>
+          <div class="course-duration">4 Years | Bachelor's Degree</div>
+          <p>
+            Explore literature, history, philosophy, and social sciences.
+            Develop critical thinking and communication skills for diverse
+            career paths.
+          </p>
+          <div class="course-highlights">
+            <strong>Key Subjects:</strong>
+            <ul>
+              <li>English Literature</li>
+              <li>History & Culture</li>
+              <li>Philosophy</li>
+              <li>Political Science</li>
+              <li>Sociology</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <h3>Commerce</h3>
+          <div class="course-duration">4 Years | Bachelor's Degree</div>
+          <p>
+            Specialize in accounting, economics, and trade. Prepare for careers
+            in finance, auditing, and international business.
+          </p>
+          <div class="course-highlights">
+            <strong>Key Subjects:</strong>
+            <ul>
+              <li>Accountancy</li>
+              <li>Economics</li>
+              <li>Business Law</li>
+              <li>Taxation</li>
+              <li>International Trade</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        &copy; 2026 College Portal. All rights reserved. | Contact:
+        info@college.edu
+      </p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      }
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.querySelector(".hamburger").classList.remove("active");
+          document.querySelector(".nav-links").classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
